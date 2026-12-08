@@ -1,0 +1,76 @@
+{
+  "expo": {
+    "name": "CaseDairy",
+    "slug": "case-dairy",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "casedairy",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "ios": {
+      "bundleIdentifier": "in.casedairy.app",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "in.casedairy.app",
+      "allowBackup": false,
+      "permissions": [
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#11273A"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-notifications",
+      "expo-secure-store",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Use Face ID to unlock your CaseDairy records."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose case attachments, letterhead images and signatures.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "imageWidth": 152,
+          "backgroundColor": "#11273A"
+        }
+      ],
+      "expo-sharing",
+      "expo-status-bar"
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "7f83d1b2-9033-4366-8025-a1491215c702"
+      }
+    }
+  }
+}
